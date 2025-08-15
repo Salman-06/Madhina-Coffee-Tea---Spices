@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetTrigger, SheetContent, SheetTitle } from '@/components/ui/sheet';
+import { Sheet, SheetTrigger, SheetContent } from '@/components/ui/sheet';
 import { Menu, ShoppingCart, User, Search } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -23,7 +23,7 @@ const navLinks = [
 function CompanyLogo() {
     return (
         <svg
-            className="h-8 w-8 text-primary"
+            className="h-8 w-auto text-primary"
             viewBox="0 0 100 100"
             xmlns="http://www.w3.org/2000/svg"
             fill="currentColor"
@@ -46,9 +46,6 @@ export default function Header() {
         <div className="mr-4 hidden md:flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <CompanyLogo />
-            <span className="hidden font-bold sm:inline-block font-headline">
-              Madhina Marketplace
-            </span>
           </Link>
           <nav className="flex items-center gap-6 text-sm">
             {navLinks.map((link) => (
@@ -79,7 +76,6 @@ export default function Header() {
                 <DialogTitle className="sr-only">Menu</DialogTitle>
                 <Link href="/" className="mb-8 flex items-center space-x-2">
                   <CompanyLogo />
-                  <span className="font-bold font-headline">Madhina Marketplace</span>
                 </Link>
                 <nav className="flex flex-col gap-6 text-lg">
                   {navLinks.map((link) => (
@@ -120,6 +116,7 @@ export default function Header() {
                 </Button>
               </SheetTrigger>
               <SheetContent>
+                <DialogTitle className="sr-only">Cart</DialogTitle>
                 <CartSheet />
               </SheetContent>
             </Sheet>

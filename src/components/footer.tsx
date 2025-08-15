@@ -6,7 +6,7 @@ import Link from 'next/link';
 function CompanyLogo() {
     return (
         <svg
-            className="h-8 w-8 text-primary"
+            className="h-8 w-auto text-primary"
             viewBox="0 0 100 100"
             xmlns="http://www.w3.org/2000/svg"
             fill="currentColor"
@@ -28,7 +28,6 @@ export default function Footer() {
           <div>
             <Link href="/" className="flex items-center space-x-2">
                 <CompanyLogo />
-                <span className="text-xl font-bold font-headline">Madhina Marketplace</span>
             </Link>
             <p className="mt-4 max-w-xs text-sm text-muted-foreground">
                 Your source for the finest coffee, tea, and spices.
