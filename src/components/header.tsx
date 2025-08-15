@@ -24,7 +24,7 @@ const navLinks = [
 function CompanyLogo() {
     return (
       <Image 
-        src="/logo.jpeg"
+        src="/logo1.png"
         alt="Company Logo"
         width={150}
         height={150}
