@@ -16,7 +16,7 @@ import { ShoppingCart } from 'lucide-react';
 
 // This is a client component but it receives server-side props
 export default function ProductDetailPage({ params }: { params: { slug: string } }) {
-  const resolvedParams = use(Promise.resolve(params));
+  const resolvedParams = use(params);
   const product = products.find((p) => p.slug === resolvedParams.slug);
   const [quantity, setQuantity] = useState(1);
   const { addToCart } = useCart();
@@ -44,6 +44,10 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
     });
   };
 
+  if (!isMounted) {
+    return null; // Or a loading spinner
+  }
+
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
@@ -68,21 +72,19 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
           <p className="mt-4 text-3xl font-bold text-primary">₹{product.price.toFixed(2)}</p>
           <p className="mt-4 text-muted-foreground">{product.description}</p>
           
-          {isMounted && (
-            <div className="mt-8 flex items-center gap-4">
-              <Input
-                type="number"
-                value={quantity}
-                onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value, 10) || 1))}
-                className="w-20 h-10"
-                min="1"
-              />
-              <Button size="lg" onClick={handleAddToCart}>
-                <ShoppingCart className="mr-2 h-5 w-5" />
-                Add to Cart
-              </Button>
-            </div>
-          )}
+          <div className="mt-8 flex items-center gap-4">
+            <Input
+              type="number"
+              value={quantity}
+              onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value, 10) || 1))}
+              className="w-20 h-10"
+              min="1"
+            />
+            <Button size="lg" onClick={handleAddToCart}>
+              <ShoppingCart className="mr-2 h-5 w-5" />
+              Add to Cart
+            </Button>
+          </div>
         </div>
       </div>
       
