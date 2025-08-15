@@ -54,7 +54,7 @@ export const products: Product[] = [
     longDescription: 'Our Classic English Breakfast Tea is a timeless blend of the finest black teas. Sourced from Assam, Ceylon, and Kenya, this tea offers a rich, malty flavor that is both invigorating and comforting. A perfect start to any day.',
     price: 829,
     category: 'Tea',
-    image: 'https://placehold.co/400x400.png',
+    image: 'https://images.unsplash.com/photo-1653126598537-d2457fc1d4ca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxDbGFzc2ljJTIwRW5nbGlzaCUyMEJyZWFrZmFzdCUyMFRlYXxlbnwwfHx8fDE3NTUyNzQzNzl8MA&ixlib=rb-4.1.0&q=80&w=1080',
     gallery: ['https://placehold.co/600x600.png', 'https://placehold.co/600x600.png', 'https://placehold.co/600x600.png'],
     rating: 4.9,
     reviewsCount: 340,
