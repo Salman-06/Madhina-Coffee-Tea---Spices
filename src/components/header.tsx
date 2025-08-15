@@ -24,11 +24,11 @@ const navLinks = [
 function CompanyLogo() {
     return (
       <Image 
-        src="https://placehold.co/100x100.png"
+        src="/logo.jpeg"
         alt="Company Logo"
-        width={40}
-        height={40}
-        className="h-8 w-auto"
+        width={150}
+        height={150}
+        className="h-10 w-auto"
         data-ai-hint="company logo"
       />
     )
