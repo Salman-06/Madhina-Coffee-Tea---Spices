@@ -57,7 +57,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
             <Rating rating={product.rating} />
             <span className="text-muted-foreground">({product.reviewsCount} reviews)</span>
           </div>
-          <p className="mt-4 text-3xl font-bold text-primary">${product.price.toFixed(2)}</p>
+          <p className="mt-4 text-3xl font-bold text-primary">₹{product.price.toFixed(2)}</p>
           <p className="mt-4 text-muted-foreground">{product.description}</p>
           
           <div className="mt-8 flex items-center gap-4">

@@ -39,7 +39,7 @@ export default function CartSheet() {
                     {item.product.name}
                   </Link>
                   <p className="text-sm text-muted-foreground">
-                    ${item.product.price.toFixed(2)}
+                    ₹{item.product.price.toFixed(2)}
                   </p>
                   <div className="mt-2 flex items-center gap-2">
                     <Input
@@ -66,7 +66,7 @@ export default function CartSheet() {
             <Separator />
             <div className="flex justify-between font-semibold">
                 <span>Subtotal</span>
-                <span>${totalPrice.toFixed(2)}</span>
+                <span>₹{totalPrice.toFixed(2)}</span>
             </div>
             <p className="text-xs text-muted-foreground">Shipping and taxes calculated at checkout.</p>
             <Button className="w-full">Proceed to Checkout</Button>
