@@ -28,7 +28,7 @@ function CompanyLogo() {
         alt="Company Logo"
         width={150}
         height={150}
-        className="h-16 w-auto"
+        className="h-20 w-auto"
         data-ai-hint="company logo"
       />
     )
@@ -40,86 +40,90 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-24 max-w-screen-2xl items-center">
-        <div className="mr-4 hidden md:flex">
-          <Link href="/" className="mr-6 flex items-center space-x-2">
+      <div className="container flex h-28 max-w-screen-2xl items-center justify-between">
+        {/* Mobile Menu Trigger */}
+        <Sheet>
+            <SheetTrigger asChild>
+            <Button variant="ghost" size="icon" className="md:hidden">
+                <Menu className="h-5 w-5" />
+                <span className="sr-only">Toggle Menu</span>
+            </Button>
+            </SheetTrigger>
+            <SheetContent side="left">
+            <DialogTitle className="sr-only">Menu</DialogTitle>
+            <Link href="/" className="mb-8 flex items-center space-x-2">
+                <CompanyLogo />
+            </Link>
+            <nav className="flex flex-col gap-6 text-lg">
+                {navLinks.map((link) => (
+                <Link
+                    key={link.href}
+                    href={link.href}
+                    className={cn(
+                    'transition-colors hover:text-foreground/80',
+                    pathname === link.href ? 'text-foreground' : 'text-foreground/60'
+                    )}
+                >
+                    {link.label}
+                </Link>
+                ))}
+            </nav>
+            </SheetContent>
+        </Sheet>
+        
+        {/* Desktop Logo */}
+        <div className="hidden md:flex">
+          <Link href="/" className="flex items-center space-x-2">
             <CompanyLogo />
           </Link>
-          <nav className="flex items-center gap-6 text-sm">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  'transition-colors hover:text-foreground/80',
-                  pathname === link.href ? 'text-foreground' : 'text-foreground/60'
-                )}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
         </div>
-        <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
-          <div className="w-full flex-1 md:w-auto md:flex-none">
-            {/* Mobile Menu */}
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="md:hidden">
-                  <Menu className="h-5 w-5" />
-                  <span className="sr-only">Toggle Menu</span>
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="left">
-                <DialogTitle className="sr-only">Menu</DialogTitle>
-                <Link href="/" className="mb-8 flex items-center space-x-2">
-                  <CompanyLogo />
+
+        {/* Desktop Navigation */}
+        <div className="hidden md:flex flex-1 justify-center">
+            <nav className="flex items-center gap-6 text-sm">
+                {navLinks.map((link) => (
+                <Link
+                    key={link.href}
+                    href={link.href}
+                    className={cn(
+                    'transition-colors hover:text-foreground/80',
+                    pathname === link.href ? 'text-foreground' : 'text-foreground/60'
+                    )}
+                >
+                    {link.label}
                 </Link>
-                <nav className="flex flex-col gap-6 text-lg">
-                  {navLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className={cn(
-                        'transition-colors hover:text-foreground/80',
-                        pathname === link.href ? 'text-foreground' : 'text-foreground/60'
-                      )}
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
-                </nav>
-              </SheetContent>
-            </Sheet>
-          </div>
-          <nav className="flex items-center gap-2">
-            <Button variant="ghost" size="icon">
-              <Search className="h-5 w-5" />
-              <span className="sr-only">Search</span>
-            </Button>
-            <Button variant="ghost" size="icon">
-              <User className="h-5 w-5" />
-              <span className="sr-only">Account</span>
-            </Button>
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="relative">
-                  <ShoppingCart className="h-5 w-5" />
-                  <span className="sr-only">Cart</span>
-                  {cartCount > 0 && (
-                     <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-accent-foreground text-xs">
-                       {cartCount}
-                     </span>
-                  )}
-                </Button>
-              </SheetTrigger>
-              <SheetContent>
-                <DialogTitle className="sr-only">Cart</DialogTitle>
-                <CartSheet />
-              </SheetContent>
-            </Sheet>
-          </nav>
+                ))}
+            </nav>
         </div>
+
+        {/* Action Icons */}
+        <nav className="flex items-center gap-2">
+        <Button variant="ghost" size="icon">
+            <Search className="h-5 w-5" />
+            <span className="sr-only">Search</span>
+        </Button>
+        <Button variant="ghost" size="icon">
+            <User className="h-5 w-5" />
+            <span className="sr-only">Account</span>
+        </Button>
+        <Sheet>
+            <SheetTrigger asChild>
+            <Button variant="ghost" size="icon" className="relative">
+                <ShoppingCart className="h-5 w-5" />
+                <span className="sr-only">Cart</span>
+                {cartCount > 0 && (
+                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-accent-foreground text-xs">
+                    {cartCount}
+                    </span>
+                )}
+            </Button>
+            </SheetTrigger>
+            <SheetContent>
+            <DialogTitle className="sr-only">Cart</DialogTitle>
+            <CartSheet />
+            </SheetContent>
+        </Sheet>
+        </nav>
       </div>
     </header>
   );
