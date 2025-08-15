@@ -21,11 +21,11 @@ export default function Home() {
       <section className="relative h-[60vh] md:h-[80vh] w-full">
         <Image
           src="https://placehold.co/1800x900.png"
-          alt="Spices and coffee beans"
+          alt="Lush tea plantation factory"
           layout="fill"
           objectFit="cover"
           className="brightness-50"
-          data-ai-hint="spices coffee"
+          data-ai-hint="tea factory"
         />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white p-4">
           <h1 className="text-4xl md:text-7xl font-bold font-headline text-primary-foreground drop-shadow-lg">
