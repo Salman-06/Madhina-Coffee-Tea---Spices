@@ -11,7 +11,7 @@ export const products: Product[] = [
     longDescription: 'Our Arabica Supreme is sourced from the high-altitude farms of South America. This medium roast coffee offers a well-balanced flavor profile with a rich aroma, smooth body, and delightful notes of chocolate and caramel. Perfect for your morning cup or an afternoon pick-me-up.',
     price: 15.99,
     category: 'Coffee',
-    image: 'https://placehold.co/400x400.png',
+    image: 'https://images.unsplash.com/photo-1669809374019-9a9d02b0e10d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxBcmFiaWNhJTIwU3VwcmVtZSUyMENvZmZlZXxlbnwwfHx8fDE3NTUyNzA0NzZ8MA&ixlib=rb-4.1.0&q=80&w=1080',
     gallery: ['https://placehold.co/600x600.png', 'https://placehold.co/600x600.png', 'https://placehold.co/600x600.png'],
     rating: 4.8,
     reviewsCount: 124,
