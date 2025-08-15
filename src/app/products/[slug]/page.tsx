@@ -1,5 +1,6 @@
 
-"use client"; // Top-level needs to be client for AddToCartButton to work without extracting it
+"use client"; 
+
 import { products } from '@/lib/products';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
@@ -8,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Rating from '@/components/ui/rating';
 import ProductCard from '@/components/product-card';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useCart } from '@/hooks/use-cart';
 import { useToast } from '@/hooks/use-toast';
 import { ShoppingCart } from 'lucide-react';
@@ -19,6 +20,12 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
   const [quantity, setQuantity] = useState(1);
   const { addToCart } = useCart();
   const { toast } = useToast();
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
 
   if (!product) {
     notFound();
@@ -60,19 +67,21 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
           <p className="mt-4 text-3xl font-bold text-primary">₹{product.price.toFixed(2)}</p>
           <p className="mt-4 text-muted-foreground">{product.description}</p>
           
-          <div className="mt-8 flex items-center gap-4">
-            <Input
-              type="number"
-              value={quantity}
-              onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value, 10) || 1))}
-              className="w-20 h-10"
-              min="1"
-            />
-            <Button size="lg" onClick={handleAddToCart}>
-              <ShoppingCart className="mr-2 h-5 w-5" />
-              Add to Cart
-            </Button>
-          </div>
+          {isMounted && (
+            <div className="mt-8 flex items-center gap-4">
+              <Input
+                type="number"
+                value={quantity}
+                onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value, 10) || 1))}
+                className="w-20 h-10"
+                min="1"
+              />
+              <Button size="lg" onClick={handleAddToCart}>
+                <ShoppingCart className="mr-2 h-5 w-5" />
+                Add to Cart
+              </Button>
+            </div>
+          )}
         </div>
       </div>
       
