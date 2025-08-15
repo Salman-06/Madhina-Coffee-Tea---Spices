@@ -9,14 +9,15 @@ import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Rating from '@/components/ui/rating';
 import ProductCard from '@/components/product-card';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, use } from 'react';
 import { useCart } from '@/hooks/use-cart';
 import { useToast } from '@/hooks/use-toast';
 import { ShoppingCart } from 'lucide-react';
 
 // This is a client component but it receives server-side props
 export default function ProductDetailPage({ params }: { params: { slug: string } }) {
-  const product = products.find((p) => p.slug === params.slug);
+  const resolvedParams = use(Promise.resolve(params));
+  const product = products.find((p) => p.slug === resolvedParams.slug);
   const [quantity, setQuantity] = useState(1);
   const { addToCart } = useCart();
   const { toast } = useToast();
