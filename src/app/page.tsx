@@ -20,7 +20,7 @@ export default function Home() {
     <div className="flex flex-col gap-16 md:gap-24">
       <section className="relative h-[60vh] md:h-[80vh] w-full">
         <Image
-          src="https://placehold.co/1800x900.png"
+          src="https://images.unsplash.com/photo-1651608154985-dcc87b27a63e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0ZWElMjBmYWN0b3J5fGVufDB8fHx8MTc1NTI3NjE5N3ww&ixlib=rb-4.1.0&q=80&w=1080"
           alt="Lush tea plantation factory"
           layout="fill"
           objectFit="cover"
