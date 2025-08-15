@@ -4,15 +4,33 @@ import { products } from '@/lib/products';
 import ProductCard from '@/components/product-card';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Coffee, Sprout, Leaf } from 'lucide-react';
+import { Coffee, Sprout, Leaf, Award, Globe, Users } from 'lucide-react';
 import type { Icon } from 'lucide-react';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 
 const categoryItems: { name: string; href: string; icon: Icon }[] = [
   { name: 'Coffee', href: '/coffee', icon: Coffee },
   { name: 'Tea', href: '/tea', icon: Leaf },
   { name: 'Spices', href: '/spices', icon: Sprout },
 ];
+
+const whyChooseUsItems = [
+    {
+        icon: Globe,
+        title: 'Premium Quality Sourcing',
+        description: 'We travel the globe to bring you the finest ingredients, sourced directly from trusted farmers who share our passion for excellence.'
+    },
+    {
+        icon: Award,
+        title: 'Authentic & Rich Flavors',
+        description: 'Our products are carefully selected for their authentic taste and rich aromas, ensuring a genuine experience with every sip and bite.'
+    },
+    {
+        icon: Users,
+        title: 'Rooted in Family Tradition',
+        description: 'As a family-owned business, we are dedicated to sharing the traditional flavors and recipes that have been cherished for generations.'
+    }
+]
 
 export default function Home() {
   const featuredProducts = products.slice(0, 4);
@@ -65,6 +83,25 @@ export default function Home() {
           {featuredProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
+        </div>
+      </section>
+
+      <section className="bg-muted/40 py-16 md:py-24">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center font-headline mb-12">
+            Why Choose Us?
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+            {whyChooseUsItems.map((item) => (
+              <div key={item.title} className="flex flex-col items-center">
+                <div className="flex items-center justify-center h-20 w-20 rounded-full bg-primary/10 mb-6">
+                    <item.icon className="h-10 w-10 text-primary" />
+                </div>
+                <h3 className="text-xl font-bold font-headline mb-2">{item.title}</h3>
+                <p className="text-muted-foreground">{item.description}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </div>
