@@ -6,6 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Coffee, Sprout, Leaf } from 'lucide-react';
 import type { Icon } from 'lucide-react';
+import { Card } from '@/components/ui/card';
 
 const categoryItems: { name: string; href: string; icon: Icon }[] = [
   { name: 'Coffee', href: '/coffee', icon: Coffee },
@@ -69,10 +70,3 @@ export default function Home() {
     </div>
   );
 }
-
-// Dummy Card component for structure
-const Card = ({ children, className }: { children: React.ReactNode; className?: string }) => (
-  <div className={`rounded-lg border bg-card text-card-foreground shadow-sm ${className}`}>
-    {children}
-  </div>
-);
