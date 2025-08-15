@@ -6,7 +6,7 @@ import Link from 'next/link';
 function CompanyLogo() {
     return (
         <svg
-            className="h-8 w-auto text-primary"
+            className="h-8 w-8 text-primary"
             viewBox="0 0 100 100"
             xmlns="http://www.w3.org/2000/svg"
             fill="currentColor"
