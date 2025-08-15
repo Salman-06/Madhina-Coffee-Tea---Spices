@@ -80,7 +80,7 @@ export default function Header() {
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex flex-1 justify-center">
-            <nav className="flex items-center gap-6 text-sm">
+            <nav className="flex items-center gap-6 text-base">
                 {navLinks.map((link) => (
                 <Link
                     key={link.href}
