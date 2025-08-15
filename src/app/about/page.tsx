@@ -20,11 +20,11 @@ export default function AboutPage() {
           </div>
           <div className="relative h-96 w-full rounded-lg overflow-hidden shadow-xl">
             <Image 
-              src="https://placehold.co/600x400.png" 
+              src="https://images.unsplash.com/photo-1593490755898-b6f1d8e637cb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxUZWElMjBGYWN0b3J5fGVufDB8fHx8MTc1NTI3NDkxMXww&ixlib=rb-4.1.0&q=80&w=1080" 
               alt="A collage of spices, tea leaves, and coffee beans" 
               fill
               className="object-cover"
-              data-ai-hint="spices market"
+              data-ai-hint="tea factory"
             />
           </div>
         </div>
