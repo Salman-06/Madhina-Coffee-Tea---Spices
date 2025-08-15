@@ -28,7 +28,7 @@ function CompanyLogo() {
         alt="Company Logo"
         width={150}
         height={150}
-        className="h-10 w-auto"
+        className="h-16 w-auto"
         data-ai-hint="company logo"
       />
     )
@@ -40,7 +40,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 max-w-screen-2xl items-center">
+      <div className="container flex h-24 max-w-screen-2xl items-center">
         <div className="mr-4 hidden md:flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <CompanyLogo />
