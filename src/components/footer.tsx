@@ -11,7 +11,7 @@ function CompanyLogo() {
         alt="Company Logo"
         width={150}
         height={150}
-        className="h-20 w-auto"
+        className="h-auto w-auto"
         data-ai-hint="company logo"
       />
     )
@@ -24,7 +24,7 @@ export default function Footer() {
         <Image
             src="/tea-picker-footer.jpg"
             alt="Coffee beans background"
-            objectFit="contain"
+            objectFit="cover"
             className="z-0"
             data-ai-hint="coffee background"
             fill={true}
