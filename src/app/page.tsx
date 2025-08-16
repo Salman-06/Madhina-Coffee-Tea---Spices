@@ -1,4 +1,6 @@
 
+"use client";
+
 import { Button } from '@/components/ui/button';
 import { products } from '@/lib/products';
 import ProductCard from '@/components/product-card';
@@ -14,6 +16,9 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import WhatsAppFab from '@/components/whatsapp-fab';
+import Autoplay from "embla-carousel-autoplay"
+import React from 'react';
+
 
 const categoryItems = [
   {
@@ -56,6 +61,9 @@ const whyChooseUsItems = [
 
 export default function Home() {
   const featuredProducts = products.slice(0, 4);
+  const plugin = React.useRef(
+    Autoplay({ delay: 2000, stopOnInteraction: true })
+  )
 
   return (
     <div className="flex flex-col gap-16 md:gap-24">
@@ -86,11 +94,14 @@ export default function Home() {
           Explore Our Collections
         </h2>
         <Carousel
+          plugins={[plugin.current]}
+          className="w-full max-w-6xl mx-auto"
+          onMouseEnter={plugin.current.stop}
+          onMouseLeave={plugin.current.reset}
           opts={{
             align: 'start',
             loop: true,
           }}
-          className="w-full max-w-6xl mx-auto"
         >
           <CarouselContent>
             {categoryItems.map((category) => (
