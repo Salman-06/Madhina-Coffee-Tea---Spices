@@ -30,13 +30,13 @@ const categoryItems = [
   {
     name: 'Tea',
     href: '/tea',
-    image: 'https://images.unsplash.com/photo-1597318181409-cf1d8a894b59?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0ZWEgJTIwbGVhdmVzfGVufDB8fHx8MTc1NTI4MzIyNnww&ixlib=rb-4.0.3&q=80&w=1080',
+    image: 'https://images.unsplash.com/photo-1597318181409-cf1d8a894b59?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0ZWEgJTIwbGVhdmVzfGVufDB8fHx8fDE3NTUyODMyMjZ8MA&ixlib=rb-4.0.3&q=80&w=1080',
     hint: 'tea leaves',
   },
   {
     name: 'Spices',
     href: '/spices',
-    image: 'https://images.unsplash.com/photo-1509358271058-acd22cc93898?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxTcGljZXMlMjBBc3NvcnRtZW50fGVufDB8fHx8MTc1NTI3NDE0N3ww&ixlib=rb-4.1.0&q=80&w=1080',
+    image: 'https://images.unsplash.com/photo-1509358271058-acd22cc93898?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxTcGljZXMlMjBBc3NvcnRtZW50fGVufDB8fHx8fDE3NTUyNzQxNDd8MA&ixlib=rb-4.1.0&q=80&w=1080',
     hint: 'spices assortment',
   },
 ];
@@ -69,7 +69,7 @@ export default function Home() {
     <div className="flex flex-col gap-16 md:gap-24">
       <section className="relative h-[60vh] md:h-[80vh] w-full">
         <Image
-          src="https://images.unsplash.com/photo-1651608154985-dcc87b27a63e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0ZWElMjBmYWN0b3J5fGVufDB8fHx8MTc1NTI3NjE5N3ww&ixlib=rb-4.1.0&q=80&w=1080"
+          src="https://images.unsplash.com/photo-1651608154985-dcc87b27a63e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0ZWElMjBmYWN0b3J5fGVufDB8fHx8fDE3NTUyNzYxOTd8MA&ixlib=rb-4.1.0&q=80&w=1080"
           alt="Lush tea plantation factory"
           layout="fill"
           objectFit="cover"
