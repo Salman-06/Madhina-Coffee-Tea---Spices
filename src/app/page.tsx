@@ -24,13 +24,13 @@ const categoryItems = [
   {
     name: 'Coffee',
     href: '/coffee',
-    image: 'https://images.unsplash.com/photo-1511920183353-321c135435de?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2ZmZWV8ZW58MHx8fHwxNzU1Mjc0MDgzfDA&ixlib=rb-4.0.3&q=80&w=1080',
+    image: 'https://images.unsplash.com/photo-1559496417-e7f25cb247f3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjb2ZmZWUlMjBiZWFuc3xlbnwwfHx8fDE3NTUyODMyMDF8MA&ixlib=rb-4.0.3&q=80&w=1080',
     hint: 'coffee beans',
   },
   {
     name: 'Tea',
     href: '/tea',
-    image: 'https://images.unsplash.com/photo-1576092762791-ddc29a265e58?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0ZWF8ZW58MHx8fHwxNzU1Mjc0MDk4fDA&ixlib=rb-4.0.3&q=80&w=1080',
+    image: 'https://images.unsplash.com/photo-1597318181409-cf1d8a894b59?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0ZWEgJTIwbGVhdmVzfGVufDB8fHx8MTc1NTI4MzIyNnww&ixlib=rb-4.0.3&q=80&w=1080',
     hint: 'tea leaves',
   },
   {
