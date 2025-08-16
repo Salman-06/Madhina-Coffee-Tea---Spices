@@ -4,15 +4,36 @@ import { products } from '@/lib/products';
 import ProductCard from '@/components/product-card';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Coffee, Sprout, Leaf, Award, Globe, Users } from 'lucide-react';
-import type { Icon } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
+import { Award, Globe, Users } from 'lucide-react';
+import { Card } from '@/components/ui/card';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
 import WhatsAppFab from '@/components/whatsapp-fab';
 
-const categoryItems: { name: string; href: string; icon: Icon }[] = [
-  { name: 'Coffee', href: '/coffee', icon: Coffee },
-  { name: 'Tea', href: '/tea', icon: Leaf },
-  { name: 'Spices', href: '/spices', icon: Sprout },
+const categoryItems = [
+  {
+    name: 'Coffee',
+    href: '/coffee',
+    image: '/coffee-collection.jpg',
+    hint: 'coffee beans',
+  },
+  {
+    name: 'Tea',
+    href: '/tea',
+    image: '/tea-collection.jpg',
+    hint: 'tea leaves',
+  },
+  {
+    name: 'Spices',
+    href: '/spices',
+    image: '/spices-collection.jpg',
+    hint: 'spices assortment',
+  },
 ];
 
 const whyChooseUsItems = [
@@ -61,19 +82,41 @@ export default function Home() {
       </section>
 
       <section className="container mx-auto px-4">
-        <h2 className="text-3xl font-bold text-center font-headline">
+        <h2 className="text-3xl font-bold text-center font-headline mb-12">
           Explore Our Collections
         </h2>
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-8">
-          {categoryItems.map((category) => (
-            <Link href={category.href} key={category.name} className="group">
-              <Card className="flex flex-col items-center p-8 transition-all duration-300 ease-in-out group-hover:shadow-xl group-hover:-translate-y-2 bg-card">
-                <category.icon className="w-16 h-16 text-primary" />
-                <h3 className="mt-4 text-xl font-semibold font-headline">{category.name}</h3>
-              </Card>
-            </Link>
-          ))}
-        </div>
+        <Carousel
+          opts={{
+            align: 'start',
+            loop: true,
+          }}
+          className="w-full max-w-6xl mx-auto"
+        >
+          <CarouselContent>
+            {categoryItems.map((category) => (
+              <CarouselItem key={category.name} className="md:basis-1/2 lg:basis-1/3">
+                <Link href={category.href} className="group">
+                  <Card className="relative aspect-video w-full overflow-hidden rounded-lg transition-transform duration-300 group-hover:scale-105">
+                    <Image
+                      src={category.image}
+                      alt={`A collection of ${category.name}`}
+                      fill
+                      className="object-cover brightness-75 transition-all duration-300 group-hover:brightness-90"
+                      data-ai-hint={category.hint}
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <h3 className="text-3xl font-bold font-headline text-white drop-shadow-lg">
+                        {category.name}
+                      </h3>
+                    </div>
+                  </Card>
+                </Link>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="hidden sm:flex" />
+          <CarouselNext className="hidden sm:flex" />
+        </Carousel>
       </section>
 
       <section className="container mx-auto px-4">
