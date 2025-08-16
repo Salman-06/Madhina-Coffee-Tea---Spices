@@ -24,19 +24,19 @@ const categoryItems = [
   {
     name: 'Coffee',
     href: '/coffee',
-    image: '/coffee-collection.jpg',
+    image: 'https://placehold.co/600x400.png',
     hint: 'coffee beans',
   },
   {
     name: 'Tea',
     href: '/tea',
-    image: '/tea-collection.jpg',
+    image: 'https://placehold.co/600x400.png',
     hint: 'tea leaves',
   },
   {
     name: 'Spices',
     href: '/spices',
-    image: '/spices-collection.jpg',
+    image: 'https://placehold.co/600x400.png',
     hint: 'spices assortment',
   },
 ];
