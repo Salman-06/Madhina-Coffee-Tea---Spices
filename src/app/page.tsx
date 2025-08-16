@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { Coffee, Sprout, Leaf, Award, Globe, Users } from 'lucide-react';
 import type { Icon } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import WhatsAppFab from '@/components/whatsapp-fab';
 
 const categoryItems: { name: string; href: string; icon: Icon }[] = [
   { name: 'Coffee', href: '/coffee', icon: Coffee },
@@ -104,6 +105,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <WhatsAppFab />
     </div>
   );
 }
