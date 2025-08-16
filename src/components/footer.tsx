@@ -9,8 +9,8 @@ function CompanyLogo() {
       <Image 
         src="/logo1.png"
         alt="Company Logo"
-        width={150}
-        height={150}
+        width={120}
+        height={120}
         className="h-auto w-auto"
         data-ai-hint="company logo"
       />

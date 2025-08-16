@@ -37,6 +37,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
     .slice(0, 4);
     
   const handleAddToCart = () => {
+    if (!product) return;
     addToCart(product, quantity);
     toast({
       title: 'Added to cart',
