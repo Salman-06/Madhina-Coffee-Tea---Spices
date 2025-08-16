@@ -24,19 +24,19 @@ const categoryItems = [
   {
     name: 'Coffee',
     href: '/coffee',
-    image: 'https://placehold.co/600x400.png',
+    image: 'https://images.unsplash.com/photo-1559781815-9d3d348a1b63?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxDb2ZmZWUlMjBCZWFuc3xlbnwwfHx8fDE3NTUyNzQwODR8MA&ixlib=rb-4.1.0&q=80&w=1080',
     hint: 'coffee beans',
   },
   {
     name: 'Tea',
     href: '/tea',
-    image: 'https://placehold.co/600x400.png',
+    image: 'https://images.unsplash.com/photo-1597318181409-cf2b8a8a5286?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxUZWElMjBMZWF2ZXN8ZW58MHx8fHwxNzU1Mjc0MDk5fDA&ixlib=rb-4.1.0&q=80&w=1080',
     hint: 'tea leaves',
   },
   {
     name: 'Spices',
     href: '/spices',
-    image: 'https://placehold.co/600x400.png',
+    image: 'https://images.unsplash.com/photo-1509358271058-acd22cc93898?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxTcGljZXMlMjBBc3NvcnRtZW50fGVufDB8fHx8MTc1NTI3NDE0N3ww&ixlib=rb-4.1.0&q=80&w=1080',
     hint: 'spices assortment',
   },
 ];
