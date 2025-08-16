@@ -7,7 +7,7 @@ import Image from 'next/image';
 function CompanyLogo() {
     return (
       <Image 
-        src="/logo.jpeg"
+        src="/logo1.png"
         alt="Company Logo"
         width={150}
         height={150}
@@ -24,10 +24,10 @@ export default function Footer() {
         <Image
             src="/tea-picker-footer.jpg"
             alt="Coffee beans background"
-            layout="fill"
-            objectFit="cover"
+            objectFit="contain"
             className="z-0"
             data-ai-hint="coffee background"
+            fill={true}
         />
         <div className="absolute inset-0 bg-black/70 z-10"></div>
         <div className="relative z-20 container mx-auto px-4 py-8 sm:px-6 lg:px-8">
@@ -47,7 +47,7 @@ export default function Footer() {
             </div>
             <div className="grid grid-cols-2 gap-8 lg:col-span-2 lg:grid-cols-3">
                 <div>
-                <p className="font-semibold font-headline text-white">Shop</p>
+                <p className="font-semibold font-headline text-white text-lg">Shop</p>
                 <ul className="mt-4 space-y-2 text-sm">
                     <li><Link href="/coffee" className="text-gray-300 hover:text-primary">Coffee</Link></li>
                     <li><Link href="/tea" className="text-gray-300 hover:text-primary">Tea</Link></li>
@@ -55,7 +55,7 @@ export default function Footer() {
                 </ul>
                 </div>
                 <div>
-                <p className="font-semibold font-headline text-white">About</p>
+                <p className="font-semibold font-headline text-white text-lg">About</p>
                 <ul className="mt-4 space-y-2 text-sm">
                     <li><Link href="/about" className="text-gray-300 hover:text-primary">About Us</Link></li>
                     <li><Link href="#" className="text-gray-300 hover:text-primary">Our Story</Link></li>
@@ -63,7 +63,7 @@ export default function Footer() {
                 </ul>
                 </div>
                 <div>
-                <p className="font-semibold font-headline text-white">Support</p>
+                <p className="font-semibold font-headline text-white text-lg">Support</p>
                 <ul className="mt-4 space-y-2 text-sm">
                     <li><Link href="#" className="text-gray-300 hover:text-primary">FAQ</Link></li>
                     <li><Link href="#" className="text-gray-300 hover:text-primary">Shipping & Returns</Link></li>
